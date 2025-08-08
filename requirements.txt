@@ -1,0 +1,16 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic-settings==2.2.1
+python-dotenv==1.0.1
+
+# Mise à jour des packages LlamaIndex pour la compatibilité
+llama-index-core==0.10.22
+llama-index-llms-ollama==0.1.4
+llama-index-vector-stores-chroma==0.1.6
+llama-index-readers-file==0.1.5
+
+# Autres dépendances avec versions compatibles
+chromadb==0.4.22
+python-docx==0.8.11
+pypdf==4.2.0
+docx2txt==0.8

@@ -1,0 +1,24 @@
+# Dockerfile.python
+ARG PYTHON_VERSION=3.13.1
+FROM python:${PYTHON_VERSION}-slim-bookworm
+
+WORKDIR /app
+
+# Optimisation du cache Docker
+COPY requirements.txt .
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --no-cache-dir -r requirements.txt
+
+# Dépendances système minimales
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY . .
+
+# Configuration Python moderne
+ENV PYTHONPYCACHEPREFIX=/tmp/pycache
+RUN mkdir -p /tmp/pycache && chmod 777 /tmp/pycache
+
+CMD ["python", "-X", "pycache_prefix=/tmp/pycache", "ChatIA.py"]

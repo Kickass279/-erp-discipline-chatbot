@@ -1,0 +1,8 @@
+echo "__pycache__/
+node_modules/
+*.pyc
+*.log
+.env
+.DS_Store
+.venv
+*.env" > .gitignore
